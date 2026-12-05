@@ -1,3 +1,3 @@
 <x-layout>
-    <h1>Home page</h1>
+    <h1>{{$greeting}}, {{ $person }}! </h1>
 </x-layout>
