@@ -6,6 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>About page</h1>
+    <h1>About Us</h1>
+    <a href="/">back to the home page</a>
 </body>
 </html>
