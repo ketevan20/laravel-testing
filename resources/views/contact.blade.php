@@ -1,12 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Contact page</h1>
-    <a href="/">back to the home page</a>
-</body>
-</html>
+<x-layout title="Contact us">
+    <h1>Contact Us</h1>
+
+    <x-card class="max-w-200">
+        <a href="/">back to the home page</a>
+    </x-card>
+</x-layout>

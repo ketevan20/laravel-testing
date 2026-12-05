@@ -1,0 +1,1 @@
+<a href="{{ route($href) }}">{{ $slot }}</a>
