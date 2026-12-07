@@ -19,7 +19,7 @@
         <x-nav-link href='contact'>Contact</x-nav-link>
     </nav>
 
-    <main>
+    <main class="text-white">
         {{ $slot }}
     </main>
 </body>
