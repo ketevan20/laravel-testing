@@ -3,23 +3,27 @@
 ])
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="coffee">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title }}</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />    
 </head>
 
-<body class="bg-gray-700 p-6 max-w-xl m-auto">
-    <nav>
+<body>
+    <x-nav /> 
+
+    {{-- <nav>
         <x-nav-link href='home'>Home</x-nav-link>
         <x-nav-link href='about'>About</x-nav-link>
         <x-nav-link href='contact'>Contact</x-nav-link>
-    </nav>
+    </nav> --}}
 
-    <main class="text-white">
+    <main class="max-w-3xl mx-auto">
         {{ $slot }}
     </main>
 </body>
