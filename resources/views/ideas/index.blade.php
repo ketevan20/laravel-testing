@@ -1,4 +1,7 @@
 <x-layout>
+    @auth
+        <h1 class='text-primary'>{{ auth()->user()->name }}</h1>
+    @endauth
     @if ($ideas->count())   
         <div class="mt-6 text-white"> 
             <h3>Your ideas</h3>
