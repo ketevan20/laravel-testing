@@ -11,7 +11,7 @@
                 <li><a href="/ideas/create">New Idea</a></li>
             </ul>
             </div>
-            <a class="btn btn-ghost text-xl">Idea</a>
+            <a href="/ideas" class="btn btn-ghost text-xl">Idea</a>
         </div>
         <div class="navbar-center hidden lg:flex">
             <ul class="menu menu-horizontal px-1">
