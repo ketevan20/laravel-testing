@@ -37,26 +37,12 @@ Route::middleware('guest')->group(function() {
 });
 
 
-// Route::get('/admin', function() {
-//     return 'Private admin only area';
-// })->can('view-admin');
-
 Route::get('/admin', function() {
-    Gate::authorize('view-admin');
     return 'Private admin only area';
-});
+})->can('view-admin');
 
-
-Route::view('/about', 'about')->name('about');
-Route::view('/contact', 'contact')->name('contact');
-
-// Route::get("/delete-ideas", function () {
-//     // session()->forget('ideas');
-//     Idea::truncate();
-//     return redirect('/');
+// Route::get('/admin', function() {
+//     Gate::authorize('view-admin');
+//     return 'Private admin only area';
 // });
 
-// Route::view('/', 'welcome', [
-//     'greeting' => 'Hello',
-//     'person' => request('person')
-// ])->name('home');

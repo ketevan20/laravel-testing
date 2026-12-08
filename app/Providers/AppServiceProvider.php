@@ -26,8 +26,5 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('view-admin', function(User $user) {
             return $user->isAdmin() ? Response::allow() : Response::denyAsNotFound();
         });
-        Gate::define('edit-idea', function(User $user, Idea $idea) {
-            return $idea->user->is($user) ? Response::allow() : Response::denyAsNotFound();
-        });
     }
 }
