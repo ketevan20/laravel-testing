@@ -14,13 +14,13 @@ class IdeaController extends Controller
      */
     public function index()
     {
-        $ideas = Idea::query()->where([
-            'user_id' => Auth::id(),
-        ])->get();
+        // $ideas = Idea::query()->where([
+        //     'user_id' => Auth::id(),
+        // ])->get();
 
         return view('ideas.index', [
             'greeting' => 'Hello',
-            'ideas' => $ideas,
+            'ideas' => Auth::user()->ideas,
             'person' => request('person', 'World')
         ]);
     }
@@ -38,10 +38,9 @@ class IdeaController extends Controller
      */
     public function store(IdeaRequest $request)
     {
-        Idea::create([
+        $request->user()->ideas()->create([
             'description' => request('description'),
-            'state' => 'pending',
-            'user_id' => Auth::id(),
+            'state' => 'pending'
         ]);
 
         return redirect('/ideas');
