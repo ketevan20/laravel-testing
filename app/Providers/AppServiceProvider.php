@@ -2,6 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\Idea;
+use App\Models\User;
+use Illuminate\Auth\Access\Response;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +23,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Gate::define('view-admin', function(User $user) {
+            return $user->isAdmin() ? Response::allow() : Response::denyAsNotFound();
+        });
+        Gate::define('edit-idea', function(User $user, Idea $idea) {
+            return $idea->user->is($user) ? Response::allow() : Response::denyAsNotFound();
+        });
     }
 }

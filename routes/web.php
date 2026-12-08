@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\SessionsController;
 use App\Http\Controllers\IdeaController;
 use Illuminate\Support\Facades\Route;
 use App\Models\Idea;
+use Illuminate\Support\Facades\Gate;
 
 // $idea = session()->get('ideas', []);
 // session()->push('ideas', $idea);
@@ -36,6 +37,14 @@ Route::middleware('guest')->group(function() {
 });
 
 
+// Route::get('/admin', function() {
+//     return 'Private admin only area';
+// })->can('view-admin');
+
+Route::get('/admin', function() {
+    Gate::authorize('view-admin');
+    return 'Private admin only area';
+});
 
 
 Route::view('/about', 'about')->name('about');
