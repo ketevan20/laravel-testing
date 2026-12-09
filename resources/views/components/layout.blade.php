@@ -3,7 +3,7 @@
 ])
 
 <!DOCTYPE html>
-<html lang="en" data-theme="coffee">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
